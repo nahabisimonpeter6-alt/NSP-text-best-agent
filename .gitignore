@@ -1,0 +1,16 @@
+/venv/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.bak
+*.before-*
+/data/*
+!/data/.keep
+/models/piper/*
+!/models/piper/.keep
+/models/whisper/*
+!/models/whisper/.keep
+/models/avatar/*.glb
+!/models/avatar/brunette.glb

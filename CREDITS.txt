@@ -1,0 +1,13 @@
+NSP - third-party components
+
+three.js (MIT)                      static/vendor/  (licence: static/vendor/THREE_LICENSE.txt)
+Piper TTS                           text-to-speech (downloaded voices have their own licences)
+faster-whisper / OpenAI Whisper     speech-to-text (MIT)
+brunette.glb                        Ready Player Me example avatar via github.com/met4citizen/TalkingHead
+                                    Created by Ready Player Me. Source: https://github.com/met4citizen/TalkingHead
+                                    CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/
+                                    Non-commercial use and redistribution only, with attribution.
+facecap.glb                         "Face Cap" head by bannaflak.com/face-cap, from the three.js examples.
+                                    Not distributed with this repository; public redistribution terms were not verified.
+ddgs (MIT)                          web search, no API key
+pypdf (BSD)                         reading PDF text

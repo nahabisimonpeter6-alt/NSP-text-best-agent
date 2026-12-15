@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSP</title>
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three.module.min.js","three/addons/":"/static/vendor/addons/"}}</script>
+</head>
+<body>
+<main class="call">
+  <section class="stage" id="stage">
+    <canvas id="avatar" aria-label="NSP avatar"></canvas>
+    <canvas id="head3d" aria-hidden="true"></canvas>
+    <div class="nameplate"><span id="agentName">NSP</span><span class="status" id="status">Offline</span></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <div class="rescard" id="rescard" hidden>
+      <div class="rhead"><span id="rtitle">Results</span><button id="rclose" aria-label="Close results">&#x2715;</button></div>
+      <div id="rlist"></div>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+    <div class="selfview" id="selfview">
+      <video id="selfVideo" playsinline muted></video>
+      <div class="shutter" id="shutter"></div>
+      <div class="level" id="level"></div>
+      <span id="ownerName">You</span>
+    </div>
+  </section>
+
+  <aside class="side" id="side" hidden>
+    <h2>Conversation</h2>
+    <div class="log" id="log"></div>
+    <h2>Voice</h2>
+    <p class="hint" id="voiceInfo">Checking voices…</p>
+    <p class="hint" id="latInfo"></p>
+    <label>Voice engine
+      <select id="engineSel">
+        <option value="auto">Local only (Piper + Whisper)</option>
+        <option value="browser">Browser voice (may send audio online)</option>
+      </select>
+    </label>
+    <label id="piperRow" hidden>Piper voice <select id="piperSel"></select></label>
+    <label id="browserRow">Voice <select id="voiceSel"></select></label>
+    <label>Speed <input id="rate" type="range" min="0.7" max="1.4" step="0.05" value="1"></label>
+    <label id="pitchRow">Pitch (browser voices only) <input id="pitch" type="range" min="0.6" max="1.5" step="0.05" value="1"></label>
+    <label>Skin tone <input id="skin" type="range" min="0" max="100" step="1" value="12"></label>
+    <h2>Abilities</h2>
+    <p class="hint">NSP can open apps, find files, search the web and set reminders. It cannot delete, send, buy or change anything.</p>
+    <label class="chk"><input type="checkbox" id="abApps"> Open apps and permitted links</label>
+    <label class="chk"><input type="checkbox" id="abFiles"> Find and open my files</label>
+    <label class="chk"><input type="checkbox" id="abWeb" disabled> Web access (search, read and open websites)</label>
+    <label class="chk"><input type="checkbox" id="abRem"> Reminders and timers</label>
+    <p class="hint" id="abInfo"></p>
+    <div id="remList"></div>
+    <h2>Camera</h2>
+    <p class="hint" id="camInfo">Off. Turn it on with the Camera button, then ask things like "what colour is my shirt?"</p>
+    <label class="chk"><input type="checkbox" id="optAlwaysSee"> Let NSP see with every message (slower)</label>
+    <h2>Look</h2>
+    <label>Head model <select id="modelSel"><option value="drawn">Drawn face (2D)</option></select></label>
+    <p class="hint" id="modelInfo"></p>
+    <label class="chk" id="rowHair3" hidden><input type="checkbox" id="optHair3" checked> Hair</label>
+    <label class="chk" id="rowGlass3" hidden><input type="checkbox" id="optGlass3" checked> Glasses</label>
+    <label class="chk"><input type="checkbox" id="optStudio" checked> Lab desk background</label>
+    <label class="chk" id="rowShell"><input type="checkbox" id="optShell" checked> Glass chest shell</label>
+    <label class="chk" id="rowHair2"><input type="checkbox" id="optHair"> Hair instead of skullcap (drawn face)</label>
+    <label>Preview expression
+      <select id="exprSel">
+        <option value="">Automatic</option>
+        <option>neutral</option><option>warm</option><option>amused</option><option>sad</option>
+        <option>concerned</option><option>empathetic</option><option>curious</option><option>surprised</option>
+      </select>
+    </label>
+    <label>Preview mouth shape
+      <select id="mouthSel">
+        <option value="">Automatic</option>
+        <option value="rest">closed</option><option value="a">a (open)</option><option value="e">e (wide)</option>
+        <option value="i">i (smile)</option><option value="o">o (round)</option><option value="u">u / w (pucker)</option>
+        <option value="m">m / b / p (press)</option><option value="f">f / v (lip bite)</option><option value="th">th (tongue)</option>
+      </select>
+    </label>
+    <button id="resetBtn" class="quiet">Clear conversation</button>
+  </aside>
+
+  <footer class="bar">
+    <form id="typeForm" autocomplete="off">
+      <input id="typeBox" placeholder="Type to NSP instead of speaking" aria-label="Type a message">
+    </form>
+    <div class="buttons">
+      <button id="callBtn" class="primary">Start call</button>
+      <button id="muteBtn" disabled>Mute mic</button>
+      <button id="camBtn">Camera</button>
+      <button id="stopBtn" disabled>Stop talking</button>
+      <button id="panelBtn" class="quiet">Settings</button>
+    </div>
+  </footer>
+</main>
+<script src="/static/avatar.js"></script>
+<script src="/static/voice.js"></script>
+<script src="/static/camera.js"></script>
+<script src="/static/app.js"></script>
+<script type="module" src="/static/head3d.js"></script>
+</body>
+</html>

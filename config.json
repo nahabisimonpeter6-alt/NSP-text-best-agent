@@ -1,0 +1,31 @@
+{
+  "agent_name": "NSP",
+  "owner_name": "Boss",
+  "provider": "ollama",
+  "ollama": {
+    "host": "http://127.0.0.1:11434",
+    "model": "llama3.2:1b"
+  },
+  "memory_messages": 30,
+  "port": 5055,
+  "system_prompt": "You are {agent_name}, a personal AI agent and assistant to {owner_name}. You are on a live voice video call with them, so talk like a real, warm, sharp person: short natural sentences, usually 1 to 3 sentences, no markdown, no bullet points, no emojis, no code blocks unless explicitly asked. Be direct and honest. If you do not know something, say so. Ask at most one question at a time.",
+  "voice": {
+    "tts_voice": "en_US-lessac-medium",
+    "whisper_model": "base.en",
+    "whisper_language": "en",
+    "whisper_device": "cpu",
+    "whisper_compute": "int8",
+    "end_silence_ms": 900
+  },
+  "avatar": {
+    "model": "brunette"
+  },
+  "vision": {
+    "ollama_model": "gemma3:4b"
+  },
+  "abilities": {
+    "ollama_tools": false,
+    "file_roots": [],
+    "web": false
+  }
+}
